@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Chain Musou — 鎖武器無双アクション</title>
+    <meta name="description" content="鎖につながった武器を振り回し、押し寄せる敵を無双せよ！" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Exo+2:wght@400;700;900&family=Noto+Sans+JP:wght@400;700&display=swap"
+        rel="stylesheet" />
+    <link rel="stylesheet" href="style.css?v=1" />
+    <script type="importmap">
+  {
+    "imports": {
+      "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+      "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+    }
+  }
+  </script>
+</head>
+
+<body>
+    <canvas id="game-canvas"></canvas>
+
+    <div id="ui-overlay">
+
+        <!-- タイトル画面 -->
+        <div id="screen-title" class="screen active">
+            <div class="title-content">
+                <div class="title-logo-wrap">
+                    <h1 class="title-logo">CHAIN<br>MUSOU</h1>
+                    <p class="title-sub">鎖武器無双アクション</p>
+                </div>
+                <div class="controls-grid">
+                    <div class="ctrl-item"><span class="ctrl-key">WASD</span><span>移動</span></div>
+                    <div class="ctrl-item"><span class="ctrl-key">Space</span><span>スピン</span></div>
+                    <div class="ctrl-item"><span class="ctrl-key">Shift</span><span>ダッシュ</span></div>
+                    <div class="ctrl-item"><span class="ctrl-key">Auto</span><span>武器自動攻撃</span></div>
+                </div>
+                <button id="btn-start" class="btn-primary">ゲームスタート</button>
+            </div>
+        </div>
+
+        <!-- HUD -->
+        <div id="screen-hud" class="screen">
+            <!-- HP バー -->
+            <div id="hud-hp-area">
+                <div id="hud-hp-label">HP</div>
+                <div id="hud-hp-bar-bg">
+                    <div id="hud-hp-bar"></div>
+                </div>
+                <span id="hud-hp-text">100/100</span>
+            </div>
+            <!-- 経験値バー -->
+            <div id="hud-xp-area">
+                <div id="hud-xp-bar-bg">
+                    <div id="hud-xp-bar"></div>
+                </div>
+                <span id="hud-level-text">Lv.1</span>
+            </div>
+            <!-- Wave / Kill カウント -->
+            <div id="hud-wave-area">
+                <span id="hud-wave-text">Wave 1</span>
+                <span id="hud-kill-text">💀 0</span>
+            </div>
+            <!-- 武器アイコン -->
+            <div id="hud-weapons"></div>
+            <!-- ポーズ -->
+            <button id="btn-pause" class="btn-icon">⏸</button>
+        </div>
+
+        <!-- レベルアップ選択 -->
+        <div id="screen-levelup" class="screen">
+            <div class="levelup-content">
+                <h2 class="levelup-title">⬆ LEVEL UP!</h2>
+                <p class="levelup-sub" id="levelup-level">Lv.2 に上がった！強化を選べ</p>
+                <div id="levelup-cards"></div>
+            </div>
+        </div>
+
+        <!-- ポーズ -->
+        <div id="screen-pause" class="screen">
+            <div class="pause-content">
+                <h2>一時停止</h2>
+                <button id="btn-resume" class="btn-primary">再開</button>
+                <button id="btn-to-title" class="btn-secondary">タイトルへ</button>
+            </div>
+        </div>
+
+        <!-- ゲームオーバー -->
+        <div id="screen-gameover" class="screen">
+            <div class="gameover-content">
+                <h2 class="gameover-title">GAME OVER</h2>
+                <div id="gameover-stats"></div>
+                <button id="btn-retry" class="btn-primary">もう一度</button>
+                <button id="btn-go-title" class="btn-secondary">タイトルへ</button>
+            </div>
+        </div>
+
+        <!-- クリア -->
+        <div id="screen-clear" class="screen">
+            <div class="clear-content">
+                <h2 class="clear-title">🏆 VICTORY! 🏆</h2>
+                <div id="clear-stats"></div>
+                <button id="btn-clear-retry" class="btn-primary">もう一度</button>
+                <button id="btn-clear-title" class="btn-secondary">タイトルへ</button>
+            </div>
+        </div>
+
+        <!-- エフェクト -->
+        <div id="damage-flash"></div>
+        <div id="wave-announce"></div>
+        <div id="kill-popup-container"></div>
+
+    </div>
+
+    <script type="module" src="main.js?v=1"></script>
+</body>
+
+</html>
